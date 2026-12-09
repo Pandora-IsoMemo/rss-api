@@ -19,6 +19,18 @@ This project uses [pipenv](https://pipenv.pypa.io/) for dependency management. T
 
 Make sure to activate your pipenv shell or use `pipenv run` for commands if not already inside the environment.
 
+### After editing the Pipfile
+
+`pipenv sync` installs what is in `Pipfile.lock`. After manual changes to the `Pipfile` run:
+
+```bash
+pipenv lock          # regenerate Pipfile.lock from the Pipfile
+pipenv sync --dev    # install the locked packages, including dev dependencies
+pipenv run pytest    # verify nothing broke
+```
+
+Commit both `Pipfile` and `Pipfile.lock`; the Docker build uses `pipenv install --deploy`, which fails if they are out of sync.
+
 ## Running the API Locally
 
 > [!IMPORTANT]
