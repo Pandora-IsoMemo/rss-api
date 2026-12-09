@@ -20,6 +20,7 @@ pipeline {
                  --env-file $CREDENTIALS \
                  tmp-$CUR_PROJ-$TMP_SUFFIX \
                  pipenv run python -c "import api.main; print('import ok')"
+                docker run --rm tmp-$CUR_PROJ-$TMP_SUFFIX pipenv run pytest
                 docker rmi tmp-$CUR_PROJ-$TMP_SUFFIX
                 '''
             }
