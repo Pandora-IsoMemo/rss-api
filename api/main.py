@@ -1,5 +1,6 @@
 import datetime
 import os
+from contextlib import asynccontextmanager
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
@@ -7,17 +8,11 @@ from pymongo import MongoClient
 
 load_dotenv()
 
-app = FastAPI(
-    title="MPI RSS API",
-    root_path="/rssapi" 
-)
-
 client = None
 db = None
 collection = None
 
 
-@app.on_event("startup")
 def startup_db_client():
     global client, db, collection
 
@@ -32,10 +27,23 @@ def startup_db_client():
     collection = db["articles"]
 
 
-@app.on_event("shutdown")
 def shutdown_db_client():
     if client:
         client.close()
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    startup_db_client()
+    yield
+    shutdown_db_client()
+
+
+app = FastAPI(
+    title="MPI RSS API",
+    root_path="/rssapi",
+    lifespan=lifespan,
+)
 
 
 @app.get("/articles/")
