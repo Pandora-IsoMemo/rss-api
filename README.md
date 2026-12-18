@@ -68,8 +68,7 @@ This project uses [bumpver](https://github.com/mbarkhau/bumpver) for version man
 
 - To bump the patch version (e.g., `2025.11.0` → `2025.11.1`):
 	```bash
-	pipenv run uvicorn api.main:app --reload
-	bumpver update --patch
+	pipenv run bumpver update --patch
 	```
 - To bump the minor version (e.g., `2025.11.1` → `2025.12.1`):
 	```bash
